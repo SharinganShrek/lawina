@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #0d1117;
+  --deep: #25344f;
+  --slate: #617891;
+  --champagne: #d5b893;
+  --parchment: #f4e6d5;
+  --mocha: #6f4d38;
+  --garnet: #632024;
+  --base: #0f1524;
+  --base-2: #151e30;
+  --glow: rgba(213, 184, 147, 0.2);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-background: var(--base);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-playfair);
+  --font-alt: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: radial-gradient(circle at 20% 20%, rgba(213, 184, 147, 0.08), transparent 30%),
+    radial-gradient(circle at 80% 10%, rgba(97, 120, 145, 0.12), transparent 32%),
+    radial-gradient(circle at 60% 70%, rgba(99, 32, 36, 0.08), transparent 28%),
+    linear-gradient(135deg, var(--base) 0%, var(--base-2) 40%, #0c111e 100%);
+  color: var(--parchment);
+  margin: 0;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-playfair), "Times New Roman", serif;
+  letter-spacing: -0.01em;
+}
+
+.glass {
+  backdrop-filter: blur(18px);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.35);
+}
+
+.pill {
+  border-radius: 9999px;
+}
+
+.shine {
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.25), transparent 35%, rgba(255, 255, 255, 0.2));
+}
+
+.card-border {
+  position: relative;
+}
+
+.card-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(213, 184, 147, 0.35), rgba(97, 120, 145, 0.25));
+  opacity: 0.65;
+  filter: blur(6px);
+  z-index: 0;
+}
+
+.card-border > * {
+  position: relative;
+  z-index: 1;
 }
